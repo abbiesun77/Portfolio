@@ -1,0 +1,16 @@
+.homePortfolio--gallery {
+    @apply flex gap-3 overflow-x-auto snap-x snap-mandatory;
+    scrollbar-width: thin;
+}
+
+.homePortfolio--gallery > .homePortfolio--galleryImage {
+    @apply snap-center flex-shrink-0 cursor-grab;
+}
+
+.portfolioItemPage--galleryImage:nth-of-type(3n + 1) {
+    grid-column: span 2;
+}
+
+.portfolioItemPage--galleryImage:nth-of-type(3n + 3) {
+    grid-column: span 3;
+}

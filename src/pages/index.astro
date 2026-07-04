@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HomeHero from '../components/home-page/Hero';
+import HomeServices from '../components/home-page/Services';
+import HomeAbout from '../components/home-page/About';
+import HomePortfolio from '../components/home-page/Portfolio.astro';
+import HomeTestimonials from '../components/home-page/Testimonials';
+import {
+    homePageMeta,
+    servicesPageMeta,
+    services,
+    aboutPageMeta,
+    portfolioPageMeta,
+    portfolio,
+    testimonialsPageMeta,
+    testimonials,
+} from '../data';
+
+const homePageTitle = `${homePageMeta.seo?.title || homePageMeta.hero_title} - Personal Website`;
+---
+
+<Layout title={homePageTitle}>
+    <div>
+        <HomeHero
+            title={homePageMeta.hero_title}
+            description={homePageMeta.hero_description}
+            image={homePageMeta.image}
+            client:load
+        />
+        <HomeServices
+            title={servicesPageMeta.title}
+            description={servicesPageMeta.description}
+            items={services}
+        />
+        <HomeAbout
+            title={aboutPageMeta.title}
+            description={aboutPageMeta.description}
+            education_title={aboutPageMeta.education_title}
+            education_degrees={aboutPageMeta.education_degrees}
+            work_history_title={aboutPageMeta.work_history_title}
+            work_history_items={aboutPageMeta.work_history_items}
+            client:load
+        />
+        <HomePortfolio
+            title={portfolioPageMeta.title}
+            description={portfolioPageMeta.description}
+            items={portfolio}
+        />
+        <HomeTestimonials
+            title={testimonialsPageMeta.title}
+            description={testimonialsPageMeta.description}
+            items={testimonials}
+            client:load
+        />
+    </div>
+</Layout>
